@@ -1,0 +1,29 @@
+html {
+    background: #070c16;
+    color-scheme: dark;
+}
+
+body {
+    background: #070c16;
+}
+
+@media (max-width: 719px) {
+    .q-app {
+        max-width: none;
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+        min-height: 100vh;
+        background: radial-gradient(120% 60% at 50% -6%, #16233c 0%, var(--bg) 55%);
+    }
+}
+
+@media (min-width: 720px) {
+    body {
+        background: radial-gradient(90% 70% at 50% 0%, #101a2d 0%, #060a12 70%);
+    }
+
+    .q-app {
+        border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+}
