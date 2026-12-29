@@ -69,6 +69,17 @@ function AppHeader({ onBack, backLabel, note }: { onBack?: () => void; backLabel
     );
 }
 
+function MadeWith() {
+    return (
+        <div className="q-made">
+            <span>الاختبار ده اتعمل بـ JOO EXAMS PRO</span>
+            <a className="q-made-link" href={BASE + '/'}>
+                اعمل اختبارك في دقيقة
+            </a>
+        </div>
+    );
+}
+
 function Teacher({ pathname }: { pathname: string }) {
     const [testsRaw, setTests, testsSaved] = useLocalState('tests.v1', [] as Test[]);
     const [phoneRaw, setPhone, phoneSaved] = useLocalState('phone.v1', '');
@@ -308,6 +319,12 @@ function Teacher({ pathname }: { pathname: string }) {
                                     </a>
                                 </div>
                                 <p className="q-note q-note-small">طول اللينك: {link.length} حرف</p>
+                                <div className="q-share-app">
+                                    <a className="q-btn q-btn-ghost q-btn-small q-btn-block" href={waLink('', appShareText())} target="_blank" rel="noopener noreferrer">
+                                        شارك التطبيق نفسه
+                                    </a>
+                                    <p className="q-note q-note-small">لو حابب تعرّف مدرس تاني بالتطبيق، من غير ما تبعتله اختبار.</p>
+                                </div>
                             </>
                         ) : (
                             <p className="q-note">اكتب عنوان الاختبار وضيف سؤال واحد على الأقل، وبعدها اللينك يظهر هنا.</p>
@@ -405,6 +422,7 @@ function Teacher({ pathname }: { pathname: string }) {
                         <button type="button" className="q-btn q-btn-primary q-btn-block q-btn-tall" onClick={() => go('teach')}>
                             أنا مدرس
                         </button>
+                        <p className="q-note q-note-small q-free">مجاني، في دقيقة، ومن غير تسجيل.</p>
 
                         <div className="q-divider">للطلاب</div>
 
@@ -419,6 +437,10 @@ function Teacher({ pathname }: { pathname: string }) {
             </div>
         </div>
     );
+}
+
+function appShareText() {
+    return 'جرّب JOO EXAMS PRO: اعمل اختبار في دقيقة، وابعته لطلابك على واتساب. مجاني ومن غير تسجيل.\n' + BASE + '/';
 }
 
 function shareText(test: Test, link: string) {
@@ -617,6 +639,7 @@ function Student({ payload, test, phone, preview }: { payload?: string; test?: T
                 <button type="button" className="q-btn q-btn-primary q-btn-block q-btn-tall" onClick={start}>
                     ابدأ الاختبار
                 </button>
+                <MadeWith />
             </div>
         );
     }
@@ -696,6 +719,7 @@ function Student({ payload, test, phone, preview }: { payload?: string; test?: T
                         </button>
                     )}
                 </div>
+                <MadeWith />
             </div>
         );
     }
@@ -732,6 +756,8 @@ function Student({ payload, test, phone, preview }: { payload?: string; test?: T
                         : qs.length - gradable.length + ' أسئلة مقالية هتتصحح من المدرس.'}
                 </p>
             ) : null}
+
+            <MadeWith />
 
             <ul className="q-list">
                 {qs.map((q, i) => {
