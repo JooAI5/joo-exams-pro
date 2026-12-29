@@ -64,7 +64,7 @@ const html = `<!doctype html>
 `;
 writeFileSync(path.join(root, 'dist', 'index.html'), html);
 
-for (const name of ['icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon.ico', 'manifest.webmanifest']) {
+for (const name of ['icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon.ico', 'manifest.webmanifest', 'sw.js']) {
     const from = path.join(root, 'static', name);
     if (existsSync(from)) copyFileSync(from, path.join(root, 'dist', name));
 }
