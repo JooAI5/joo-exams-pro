@@ -9,6 +9,13 @@ body {
     background: #fdfcfb;
 }
 
+.q-app,
+.q-app *,
+.q-app *::before,
+.q-app *::after {
+    box-sizing: border-box;
+}
+
 .q-app {
     --bg: #070c16;
     --bg-2: #0d1526;
