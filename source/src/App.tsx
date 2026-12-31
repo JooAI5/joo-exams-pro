@@ -5,6 +5,7 @@ import type { Question, Test } from './lib/link';
 import { decodeTestPayload, encodeTestPayload, newQuestion } from './lib/link';
 
 const BASE = 'https://jooai5.github.io/joo-exams-pro';
+const CREDIT_URL = 'https://www.tiktok.com/@jooexamspro';
 
 const TYPE_LABEL: Record<string, string> = {
     mc: 'اختيار من متعدد',
@@ -69,13 +70,37 @@ function AppHeader({ onBack, backLabel, note }: { onBack?: () => void; backLabel
     );
 }
 
+function CreditLine() {
+    return (
+        <p className="q-credit">
+            صنع بواسطة{' '}
+            <a className="q-credit-link" href={CREDIT_URL} target="_blank" rel="noopener noreferrer">
+                يوسف صلاح
+            </a>
+        </p>
+    );
+}
+
+/* footer on the student screens: the app's own growth line, then the credit */
 function MadeWith() {
     return (
         <div className="q-made">
-            <span>الاختبار ده اتعمل بـ JOO EXAMS PRO</span>
-            <a className="q-made-link" href={BASE + '/'}>
-                اعمل اختبارك في دقيقة
-            </a>
+            <div className="q-made-row">
+                <span>الاختبار ده اتعمل بـ JOO EXAMS PRO</span>
+                <a className="q-made-link" href={BASE + '/'}>
+                    اعمل اختبارك في دقيقة
+                </a>
+            </div>
+            <CreditLine />
+        </div>
+    );
+}
+
+/* footer on the teacher screens: credit only, there is nothing to grow here */
+function CreditFooter() {
+    return (
+        <div className="q-made q-made-slim">
+            <CreditLine />
         </div>
     );
 }
@@ -334,6 +359,7 @@ function Teacher({ pathname }: { pathname: string }) {
                         ) : null}
                         </aside>
                     </div>
+                    <CreditFooter />
                 </div>
             </div>
         );
@@ -402,6 +428,7 @@ function Teacher({ pathname }: { pathname: string }) {
 
                     {savingNote ? <p className="q-note q-note-small">{savingNote}</p> : null}
                     <p className="q-note q-note-small">الاختبارات بتتحفظ على الجهاز ده. لو مسحت بيانات المتصفح بتتمسح معاها.</p>
+                    <CreditFooter />
                 </div>
             </div>
         );
@@ -433,6 +460,7 @@ function Teacher({ pathname }: { pathname: string }) {
 
                         <p className="q-note q-note-small">بيشتغل من غير سيرفر: الاختبار كله جوه اللينك.</p>
                     </div>
+                    <CreditFooter />
                 </div>
             </div>
         </div>
@@ -602,9 +630,12 @@ function Student({ payload, test, phone, preview }: { payload?: string; test?: T
 
     if (!decoded || decoded.qs.length === 0) {
         return (
-            <div className="q-card q-bad">
-                <h1 className="q-h2">اللينك مش سليم</h1>
-                <p className="q-note">اتأكد إنك فتحت اللينك كامل زي ما المدرس بعتهولك، أو اطلب منه يبعته تاني.</p>
+            <div className="q-student">
+                <div className="q-card q-bad">
+                    <h1 className="q-h2">اللينك مش سليم</h1>
+                    <p className="q-note">اتأكد إنك فتحت اللينك كامل زي ما المدرس بعتهولك، أو اطلب منه يبعته تاني.</p>
+                </div>
+                <CreditFooter />
             </div>
         );
     }
@@ -757,8 +788,6 @@ function Student({ payload, test, phone, preview }: { payload?: string; test?: T
                 </p>
             ) : null}
 
-            <MadeWith />
-
             <ul className="q-list">
                 {qs.map((q, i) => {
                     const a = answers[i];
@@ -803,6 +832,8 @@ function Student({ payload, test, phone, preview }: { payload?: string; test?: T
                     حل تاني
                 </button>
             ) : null}
+
+            <MadeWith />
         </div>
     );
 }
